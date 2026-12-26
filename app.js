@@ -1,6 +1,12 @@
 
 const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 const tabs=[...document.querySelectorAll('nav.tabs button')];function show(v){document.querySelectorAll('.view').forEach(s=>s.classList.toggle('active',s.id==='v-'+v));tabs.forEach(b=>b.classList.toggle('on',b.dataset.v===v));window.scrollTo(0,0)}tabs.forEach(b=>b.addEventListener('click',()=>show(b.dataset.v)));
+
+/* present */
+(function(){const q=new URLSearchParams(location.search);if(q.get('gift')==='1'||location.hash==='#gift'){document.body.classList.add('gift');document.getElementById('gift').style.display='flex';document.body.style.overflow='hidden'}})();
+function openGift(){const p=document.getElementById('present');if(p.classList.contains('open'))return;p.classList.add('open');setTimeout(()=>{document.getElementById('gift').classList.add('opened');confetti()},350)}
+function closeGift(){const g=document.getElementById('gift');g.style.transition='opacity .6s';g.style.opacity='0';setTimeout(()=>{g.style.display='none';document.body.style.overflow=''},600)}
+function confetti(){const c=document.getElementById('conf'),x=c.getContext('2d');c.width=c.offsetWidth;c.height=c.offsetHeight;const cols=['#D98E3A','#E0A94A','#F3D9A4','#2E6E8E','#F6EFE6'];const P=[];for(let i=0;i<160;i++)P.push({x:c.width/2,y:c.height*.45,vx:(Math.random()-.5)*14,vy:-Math.random()*14-4,w:6+Math.random()*6,h:4+Math.random()*6,r:Math.random()*6.28,vr:(Math.random()-.5)*.3,col:cols[i%cols.length]});const t0=Date.now();function f(){x.clearRect(0,0,c.width,c.height);P.forEach(p=>{p.vy+=.35;p.x+=p.vx;p.y+=p.vy;p.vx*=.99;p.r+=p.vr;x.save();x.translate(p.x,p.y);x.rotate(p.r);x.fillStyle=p.col;x.fillRect(-p.w/2,-p.h/2,p.w,p.h);x.restore()});if(Date.now()-t0<3500)requestAnimationFrame(f);else x.clearRect(0,0,c.width,c.height)}f()}
 /* wheel */
 const HP={"Sun": 275.47, "Moon": 135.34, "Mercury": 295.14, "Venus": 268.66, "Mars": 338.8, "Jupiter": 211.67, "Saturn": 32.11, "NorthNode": 344.14, "SouthNode": 164.14},JP={"Sun": 312.74, "Moon": 46.95, "Mercury": 311.01, "Venus": 295.0, "Mars": 197.18, "Jupiter": 219.56, "Saturn": 202.24, "Uranus": 244.05, "Neptune": 266.21, "Pluto": 206.93, "NorthNode": 112.29, "SouthNode": 292.29};const HASC=223.48,JASC=114.31,HMC=139.18,JMC=14.07;
 const SIGNS=["Aries","Taurus","Gemini","Cancer","Leo","Virgo","Libra","Scorpio","Sagittarius","Capricorn","Aquarius","Pisces"],GL=["♈","♉","♊","♋","♌","♍","♎","♏","♐","♑","♒","♓"];
