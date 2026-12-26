@@ -20,3 +20,23 @@ textarea,input[type=text]{width:100%;border:1px solid var(--line);background:var
 .note{font-size:13px;color:var(--muted)}.terms li{margin-bottom:8px}
 nav.tabs{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);display:flex;padding:6px 4px calc(8px + env(safe-area-inset-bottom));z-index:20}nav.tabs button{flex:1;border:0;background:none;color:var(--muted);font:inherit;font-size:10.5px;display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 0}nav.tabs button svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}nav.tabs button.on{color:var(--acc)}
 .timer{font-family:"Fraunces",Georgia,serif;font-size:40px;text-align:center;margin:6px 0}.big{font-family:"Fraunces",Georgia,serif;font-size:30px;text-align:center;margin:4px 0}
+
+#gift{position:fixed;inset:0;z-index:50;background:radial-gradient(ellipse at 50% 35%,#2C3C48 0%,var(--hero) 60%,#0E1419 100%);color:var(--hero-fg);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;overflow:hidden}
+#gift h2{font-size:30px;margin:0 0 6px;color:var(--hero-fg)}#gift p{color:var(--sub);margin:0 0 28px;font-size:15px}
+.present{position:relative;width:170px;height:170px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.pbox{position:absolute;left:15px;right:15px;bottom:0;height:110px;background:linear-gradient(#D98E3A,#B8641E);border-radius:8px;box-shadow:0 18px 40px rgba(0,0,0,.45)}
+.pbox::before{content:"";position:absolute;left:50%;top:0;bottom:0;width:26px;margin-left:-13px;background:#F3D9A4}
+.plid{position:absolute;left:5px;right:5px;top:38px;height:34px;background:linear-gradient(#E8A54C,#C8762A);border-radius:8px;box-shadow:0 6px 14px rgba(0,0,0,.35);transition:transform .9s cubic-bezier(.2,.8,.3,1.2),opacity .9s}
+.plid::before{content:"";position:absolute;left:50%;top:0;bottom:0;width:26px;margin-left:-13px;background:#F3D9A4}
+.bow{position:absolute;left:50%;top:8px;width:0;height:0;transition:transform .9s,opacity .6s}
+.bow i{position:absolute;top:0;width:34px;height:22px;border:5px solid #F3D9A4;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;background:transparent}
+.bow i:first-child{left:-36px;transform:rotate(-20deg)}.bow i:last-child{left:2px;transform:rotate(20deg)}
+.present.open .plid{transform:translateY(-150px) rotate(-18deg);opacity:0}.present.open .bow{transform:translateY(-170px) rotate(25deg);opacity:0}
+.present.open .pbox{animation:wiggle .6s}
+@keyframes wiggle{0%{transform:none}25%{transform:translateX(-5px) rotate(-2deg)}50%{transform:translateX(5px) rotate(2deg)}100%{transform:none}}
+.present:not(.open){animation:bob 2.2s ease-in-out infinite}@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+#gcard{display:none;max-width:380px;margin-top:18px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);border-radius:16px;padding:18px 18px 14px}
+#gcard h3{color:var(--gold);font-size:22px;margin-bottom:8px}#gcard p{color:var(--hero-fg);font-size:15px;line-height:1.5;margin:0 0 12px}
+#gift.opened #gcard{display:block;animation:rise .7s .5s both}@keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+#gift.opened .tap{display:none}#conf{position:absolute;inset:0;pointer-events:none}
+body.gift .him-only{display:none}
